@@ -1,6 +1,5 @@
 import asyncio
 import logging
-import os
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
@@ -10,8 +9,10 @@ from aiogram.types import Message, ReplyKeyboardRemove
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 import requests
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
-BIGPAY_API_KEY = os.getenv("BIGPAY_API_KEY")
+# ===== ТВОИ ДАННЫЕ =====
+BOT_TOKEN = "8629870590:AAEJjIcN1tkLBVanFqd75oCfkFIV4VCb4FQ"
+BIGPAY_API_KEY = "sk_live_cb2c48da8ff6d88d116a3ca31fe5b5ff58a016008f953242"
+# =======================
 
 BIGPAY_BASE = "https://bigpay24.com/api"
 
@@ -171,7 +172,8 @@ async def get_phone(message: Message, state: FSMContext):
 
 @dp.message(Command("cancel"))
 async def cancel(message: Message, state: FSMContext):
-    await state.clear()
+    await state.clear
+    ()
     await message.answer("Отменено. Напишите /start чтобы начать заново.")
 
 async def main():
